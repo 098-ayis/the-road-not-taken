@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Road Not Taken · A Path Tarot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{
+  --bg:#ece4d2; --bg2:#e2d8c1; --ink:#2b2a1f; --soft:#5c5a44; --moss:#5f7048; --fern:#8a9a6b;
+  --bark:#6b4f35; --gold:#b08d3c; --card:#f4eddc; --line:#c9bd9f; --night:#27301f;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1b2016; --bg2:#222a1c; --ink:#e9e0c8; --soft:#b3ad90; --moss:#8fa56b; --fern:#6f8454;
+  --bark:#b79a74; --gold:#d3ae55; --card:#2a3322; --line:#3d4830; --night:#11150e;}}
+:root[data-theme="dark"]{
+  --bg:#1b2016; --bg2:#222a1c; --ink:#e9e0c8; --soft:#b3ad90; --moss:#8fa56b; --fern:#6f8454;
+  --bark:#b79a74; --gold:#d3ae55; --card:#2a3322; --line:#3d4830; --night:#11150e;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 "Jost",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav b{font:italic 400 1.3rem "Cormorant Garamond",serif}
+nav ul{display:flex;gap:clamp(12px,3vw,32px);list-style:none;margin:0;padding:0;font-size:.95rem}
+nav a{text-decoration:none;color:var(--soft);transition:color .2s}
+nav a:hover{color:var(--ink)}
+section{padding:clamp(64px,10vw,120px) 5vw}
+.wrap{max-width:960px;margin:0 auto}
+
+/* Home */
+#home{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(var(--bg2),var(--bg))}
+#home .wrap{position:relative;z-index:2}
+#home h1{font-size:clamp(3rem,10vw,6.5rem);letter-spacing:-.01em;font-style:italic}
+#home p{max-width:34em;margin:1.6rem auto 2.2rem;color:var(--soft);font-size:1.1rem}
+.forest{position:absolute;left:0;right:0;bottom:0;width:100%;height:60%;z-index:1;opacity:.38}
+.hero-road{opacity:.16;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.btn{font:400 1rem "Jost",sans-serif;letter-spacing:.04em;padding:.9em 2.2em;border-radius:999px;border:1px solid var(--moss);
+  background:var(--moss);color:#f4eddc;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--bark);border-color:var(--bark)}
+.btn.ghost{background:transparent;color:var(--moss)}
+.btn.ghost:hover{color:#f4eddc}
+
+/* Tarot */
+#tarot{background:var(--night);color:#e9e0c8;text-align:center}
+#tarot h2{font-size:clamp(2.2rem,6vw,3.6rem)}
+#tarot .lead{color:#b9b393;max-width:34em;margin:1rem auto 2.5rem}
+.stage{perspective:1400px;display:flex;justify-content:center;margin-bottom:2rem}
+.card{width:min(260px,70vw);aspect-ratio:2/3.3;position:relative;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.3,.7,.2,1);cursor:pointer;border:0;background:none;padding:0;color:inherit}
+.card.flipped{transform:rotateY(180deg)}
+.card.shuffle{animation:shake .6s ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) translateY(-6px)}75%{transform:rotate(4deg) translateY(-6px)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  border:2px solid var(--gold);overflow:hidden;box-shadow:0 20px 50px #0008}
+.back{background:#33402a}
+.front{transform:rotateY(180deg);background:#efe7d2;color:#2b2a1f;display:flex;flex-direction:column;padding:12px}
+.front .num{font:italic 400 1rem "Cormorant Garamond",serif;text-align:center;color:#6b4f35}
+.front svg{flex:1;min-height:0;width:100%;margin:4px 0;border-radius:6px}
+.front .nm{font:600 1.35rem/1.1 "Cormorant Garamond",serif;text-align:center;padding:2px 0 4px}
+.reading{max-width:640px;margin:0 auto;max-height:1400px;text-align:left;transition:opacity .6s,transform .6s,max-height .6s}
+.reading:not(.hide){margin-bottom:1.5rem}
+.reading.hide{opacity:0;transform:translateY(12px);max-height:0;overflow:hidden}
+.reading.fade{opacity:0;transform:translateY(12px)}
+.reading h3{font-size:2rem;color:#e9d9a8;margin-bottom:.4rem;text-align:center}
+.reading p{margin:.8rem 0}
+.reading .q{font:italic 400 1.35rem/1.45 "Cormorant Garamond",serif;color:#e9d9a8;border-left:2px solid var(--gold);padding-left:1rem}
+.reading .link{color:#b9b393;font-size:.95rem}
+.reading .link b{font-weight:500;color:#cdbf8d}
+.hint{color:#b9b393;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.25rem}
+#tarot .btn{background:var(--gold);border-color:var(--gold);color:#1e1b10}
+#tarot .btn:hover{background:#e9d9a8;border-color:#e9d9a8}
+
+/* Poem */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+#poem h2,#reflect h2{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:1.4rem}
+#poem p{color:var(--soft);margin:0 0 1rem}
+#poem .themes{display:grid;gap:14px;margin-top:2rem}
+#poem .themes div{padding:14px 18px;border-left:3px solid var(--moss);background:var(--bg2)}
+#poem .themes b{font:600 1.25rem "Cormorant Garamond",serif;display:block;color:var(--ink)}
+.fork{width:100%;height:auto;border-radius:200px 200px 12px 12px;background:var(--bg2);border:1px solid var(--line)}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.fork{max-width:340px;margin:0 auto}}
+#poem{background:var(--bg)}
+
+/* Credits & sources */
+#credits{background:var(--night);color:#e9e0c8;text-align:center;padding:clamp(56px,8vw,88px) 5vw}
+#credits h2{font-size:clamp(2.2rem,6vw,3.4rem);color:#e9d9a8;margin-bottom:.6rem}
+#credits .presenter{font:italic 400 clamp(1.5rem,4vw,2rem) "Cormorant Garamond",serif;color:#e9e0c8;margin:.4rem 0 2.6rem}
+#credits .source-list{max-width:660px;margin:0 auto;text-align:left;border-top:1px solid #4a5a3a;padding-top:1.5rem}
+#credits h3{font-size:1.7rem;color:#e9d9a8;text-align:center;margin-bottom:1rem}
+#credits p{color:#b9b393;font-size:.95rem;margin:.7rem 0}
+#credits a{color:#e9d9a8;text-decoration:underline;text-underline-offset:3px}
+#credits .credit-label{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#b9b393}
+
+/* Reflection */
+#reflect{background:var(--bg2);text-align:center}
+.rq{font:italic 400 clamp(1.7rem,4.5vw,2.8rem)/1.25 "Cormorant Garamond",serif;max-width:20em;margin:0 auto 2.2rem;min-height:5.5em;
+  display:grid;place-items:center;transition:opacity .4s}
+.rq.out{opacity:0}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:2rem}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--moss)}
+.release{max-width:560px;margin:3.5rem auto 0;padding-top:2.5rem;border-top:1px solid var(--line);position:relative}
+.release h3{font-size:1.9rem;margin-bottom:.4rem}
+.release .sub{color:var(--soft);font-size:.95rem;margin:0 0 1.2rem}
+.release textarea{width:100%;min-height:120px;resize:vertical;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:300 1.05rem/1.6 "Jost",sans-serif;transition:border-color .2s}
+.release textarea:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px color-mix(in srgb,var(--moss) 25%,transparent)}
+.release .row{display:flex;justify-content:center;gap:12px;margin-top:1rem;flex-wrap:wrap}
+.drift{position:absolute;left:50%;top:7rem;width:80%;transform:translateX(-50%);text-align:center;font:italic 400 1.3rem/1.4 "Cormorant Garamond",serif;color:var(--moss);pointer-events:none;animation:drift 3s ease-in forwards;overflow:hidden;max-height:5.6em}
+@keyframes drift{to{transform:translate(-30%,-140px) rotate(8deg) scale(.7);opacity:0;filter:blur(3px)}}
+.heard{opacity:0;transition:opacity 1s;padding:8px 0}
+.heard.show{opacity:1}
+.heard p.big{font:italic 400 clamp(1.5rem,4vw,2.1rem)/1.3 "Cormorant Garamond",serif;margin:0 0 1rem}
+.heard p.small{color:var(--soft);margin:0 0 1.6rem}
+.heard .care{font-size:.9rem;color:var(--soft);border-top:1px dashed var(--line);padding-top:1rem;margin-top:-.4rem}
+.hidden{display:none}
+#tarot .note{font-size:.9rem;color:#b9b393;font-style:italic;max-width:36em;margin:-1.4rem auto 2.4rem}
+.reading .tag{font-size:.82rem;color:#b9b393;border-top:1px dashed #4a5a3a;padding-top:.8rem;margin-top:1.2rem;text-align:center}
+#guide{background:var(--bg2);border-top:1px solid var(--line)}
+#notes{background:var(--bg)}
+.sec-h{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:.6rem}
+.sec-sub{color:var(--soft);max-width:38em;margin:0 0 2rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.8rem}
+.tab{font:400 .95rem "Jost",sans-serif;padding:.55em 1.3em;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;transition:all .2s}
+.tab:hover{border-color:var(--moss);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--moss);border-color:var(--moss);color:#f4eddc}
+.panel{animation:fadein .5s}
+.panel[hidden]{display:none}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+.panel p{color:var(--soft);margin:0 0 1rem;max-width:44em}
+.panel h3{font-size:1.8rem;margin:1.6rem 0 .5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.grid2>div{padding:14px 18px;border-left:3px solid var(--moss);background:var(--card)}
+.grid2 b{font:600 1.25rem "Cormorant Garamond",serif;display:block;color:var(--ink)}
+.grid2 em{display:block;font:italic 400 1.15rem "Cormorant Garamond",serif;color:var(--bark);margin:.1rem 0 .3rem}
+.grid2 span{display:block;color:var(--soft);font-size:.95rem;line-height:1.55}
+.lines{margin-top:1.6rem}
+.line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.line q{quotes:none;font:italic 400 clamp(1.4rem,3.5vw,1.9rem)/1.25 "Cormorant Garamond",serif;color:var(--moss)}
+.line q small{display:block;font:300 .85rem "Jost",sans-serif;font-style:normal;color:var(--bark);margin-top:.3rem}
+.line p{margin:0;color:var(--soft)}
+.dyk{margin:3rem 0;background:var(--night);color:#e9e0c8;border:1px solid var(--gold);border-radius:14px;padding:clamp(22px,4vw,40px);text-align:center}
+.dyk h3{font-size:1.9rem;color:#e9d9a8;margin-bottom:.8rem}
+.dyk .fact{font:italic 400 clamp(1.25rem,3vw,1.6rem)/1.45 "Cormorant Garamond",serif;min-height:6em;display:grid;place-items:center;max-width:32em;margin:0 auto 1rem;animation:fadein .5s}
+.dyk small{display:block;color:#b9b393;margin-bottom:1rem}
+.dyk .btn{background:var(--gold);border-color:var(--gold);color:#1e1b10}
+.dyk .btn:hover{background:#e9d9a8;border-color:#e9d9a8}
+.sub-h{font-size:2rem;margin:0 0 .4rem}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font:600 1.3rem "Cormorant Garamond",serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--moss)}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--soft);margin:.7rem 0 0;max-width:44em}
+.reader{--sky:#e9d9a8;max-width:760px;margin:clamp(40px,6vw,72px) auto 0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.reader[data-s="1"]{--sky:#e6d398}.reader[data-s="2"]{--sky:#dcc486}.reader[data-s="3"]{--sky:#cfbb82}.reader[data-s="4"]{--sky:#bdb585}.reader[data-s="5"]{--sky:#a9ae84}
+.rd-scene{display:block;width:100%;height:auto}
+.rd-scene .sky{fill:var(--sky);transition:fill 1.2s}
+.rd-scene .sun{transition:transform 1.4s,opacity 1.4s}
+.reader[data-s="3"] .sun{transform:translateY(14px);opacity:.45}.reader[data-s="4"] .sun{transform:translateY(30px);opacity:.35}.reader[data-s="5"] .sun{transform:translateY(44px);opacity:.25}
+.pa,.pb{fill:none;stroke:#6b4f35;stroke-width:7;stroke-linecap:round;transition:opacity 1s,stroke 1s}
+.reader[data-s="2"] .pb{stroke:#b08d3c}.reader[data-s="2"] .pa{opacity:.55}
+.reader[data-s="4"] .pb,.reader[data-s="5"] .pb{stroke:#b08d3c}
+.reader[data-s="4"] .pa,.reader[data-s="5"] .pa{opacity:.35}
+.leaves{opacity:0;transition:opacity 1.2s}.reader[data-s="3"] .leaves{opacity:1}.reader[data-s="4"] .leaves{opacity:.5}
+.rd-body{padding:clamp(22px,4vw,40px);text-align:center}
+.rd-body h3{font-size:clamp(2rem,6vw,3rem);font-style:italic}
+.rd-body .by{color:var(--bark);margin:.3rem 0 0}
+.rd-line{font:italic 400 clamp(1.25rem,3vw,1.5rem)/1.5 "Cormorant Garamond",serif;color:var(--moss);max-width:28em;margin:1.2rem auto 1.6rem}
+.rd-view{animation:fadein .6s}
+.rd-top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.rd-lines{margin:1.2rem 0 1rem;display:grid;gap:2px;text-align:left}
+.ln{font:italic 400 clamp(1.25rem,3.2vw,1.55rem)/1.45 "Cormorant Garamond",serif;background:none;border:0;border-left:2px solid transparent;padding:6px 12px;border-radius:6px;text-align:left;color:var(--ink);cursor:pointer;text-decoration:underline dotted var(--line);text-underline-offset:6px;transition:background .2s,border-color .2s}
+.ln:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.ln.on{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.rd-note{min-height:8.5rem;text-align:left;padding:14px 18px;border-left:3px solid var(--gold);background:var(--bg2);color:var(--soft);font-size:.97rem}
+.rd-note b{display:block;font:600 1.15rem "Cormorant Garamond",serif;color:var(--ink)}
+.rd-note .tag{display:block;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--bark);margin-bottom:.3rem}
+.rd-cap{font-size:.82rem;color:var(--soft);text-align:left;margin:.2rem 0 1rem}
+.rd-nav{display:flex;justify-content:space-between;gap:12px;margin-top:1.4rem}
+.reader a.btn{display:inline-block;text-decoration:none}
+.walk{max-width:760px;margin:0 auto;padding-bottom:1rem}
+.wprog{position:sticky;top:calc(70px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:10px;padding:10px 18px;margin:20px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.wprog span{min-width:9.5em}
+.wprog .seg{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .5s}
+.wprog .seg.on{background:var(--moss)}.wprog .seg.cur{background:var(--gold)}
+.stz{--tint:#d3ae55;position:relative;margin:34px 0;padding:clamp(24px,4vw,44px);border:1px solid var(--line);border-left:4px solid var(--tint);border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 18%,var(--card)),var(--card));opacity:.55;transform:scale(.985);transition:opacity .6s,transform .6s,box-shadow .6s}
+.stz[data-i="1"]{--tint:#c4a24d}.stz[data-i="2"]{--tint:#9aa56a}.stz[data-i="3"]{--tint:#6f8454}
+.stz.cur{opacity:1;transform:none;box-shadow:0 12px 36px #0000001a}
+.stz::before{content:attr(data-n);position:absolute;top:-14px;left:22px;font:italic 400 1rem "Cormorant Garamond",serif;background:var(--bg);color:var(--bark);padding:0 14px;border:1px solid var(--line);border-radius:999px}
+.vl{font:400 clamp(1.3rem,3.4vw,1.75rem)/1.85 "Cormorant Garamond",serif;margin:0;padding:0 6px;text-align:left}
+button.vl{display:block;width:100%;background:none;border:0;color:inherit;cursor:pointer;border-radius:6px;text-decoration:underline dotted var(--gold);text-underline-offset:7px;transition:background .2s}
+button.vl:hover,button.vl.open{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.vnote{margin:6px 0 12px;padding:12px 16px;border-left:3px solid var(--gold);background:var(--bg2);color:var(--soft);font-size:.95rem;line-height:1.6;animation:fadein .4s}
+.vnote .tag{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--bark);margin-bottom:.2rem}
+.finish{text-align:center;padding:clamp(32px,6vw,64px) 12px 8px}
+.finish .last{font:italic 400 clamp(2rem,6vw,3.2rem)/1.2 "Cormorant Garamond",serif;color:var(--moss);margin:0}
+.finish .rq2{font:italic 400 1.35rem/1.5 "Cormorant Garamond",serif;max-width:30em;margin:1.4rem auto 1.8rem;color:var(--soft)}
+.finish a.btn{display:inline-block;text-decoration:none}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1rem 0 1.4rem}
+.vs>div{padding:16px 20px;background:var(--card);border-top:3px solid var(--moss)}
+.vs>div:last-child{border-top-color:var(--bark)}
+.vs b{font:600 1.3rem "Cormorant Garamond",serif;display:block;margin-bottom:.3rem}
+.vs span{color:var(--soft);font-size:.95rem;line-height:1.6}
+#quiz{background:var(--card);border-top:1px solid var(--line);text-align:center}
+.qcard{max-width:720px;margin:0 auto;text-align:left;padding:clamp(20px,4vw,36px);background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.qmeta{font-size:.85rem;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:.6rem 0 1.4rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--moss);transition:width .4s}
+.qq{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.25;margin-bottom:1rem}
+.opt{display:block;width:100%;text-align:left;padding:14px 18px;margin:10px 0;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:300 1rem/1.5 "Jost",sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--moss)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--moss);background:color-mix(in srgb,var(--moss) 24%,var(--bg))}
+.opt.no{border-color:var(--bark);background:color-mix(in srgb,var(--bark) 18%,var(--bg))}
+.fb{display:none;margin:1rem 0;padding:14px 18px;border-left:3px solid var(--gold);background:var(--bg2);color:var(--soft);font-size:.97rem}
+.fb.show{display:block;animation:fadein .4s}
+.fb b{color:var(--ink)}
+.score{font:italic 400 4.5rem/1 "Cormorant Garamond",serif;color:var(--moss);text-align:center}
+.score small{font-size:1.6rem;color:var(--soft)}
+.qcard.end{text-align:center}
+@media(max-width:720px){.line{grid-template-columns:1fr;gap:8px}.vs{grid-template-columns:1fr}}
+@media(max-width:640px){nav ul{gap:10px;font-size:.85rem}}
+@media(max-width:640px){nav b{display:none}nav{justify-content:center}}
+footer{padding:36px 5vw 48px;text-align:center;color:var(--soft);font-size:.9rem;background:var(--bg2);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.hero-road{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <b>The Road Not Taken</b>
+  <ul><li><a href="#home">Home</a></li><li><a href="#tarot">Tarot</a></li><li><a href="#poem">The Poem</a></li><li><a href="#guide">Study Guide</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#reflect">Reflect</a></li></ul>
+</nav>
+
+<section id="home">
+  <svg class="forest" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="var(--fern)" opacity=".35"><path d="M0 400V230l40-90 40 90-25 0 45 80h-30l35 90zM170 400V250l45-110 45 110h-25l40 70h-25l30 80zM900 400V240l50-120 50 120h-28l42 72h-28l35 88zM1090 400V210l45-130 45 130h-30l45 80h-30l40 110z"/></g>
+    <g fill="var(--moss)" opacity=".55"><path d="M90 400V270l35-80 35 80h-20l35 60h-20l25 70zM1010 400V280l35-90 35 90h-22l38 62h-22l30 58zM310 400V300l30-60 30 60h-15l28 50h-15l20 50z"/></g>
+    <path class="hero-road" d="M600 400C560 340 640 300 590 250S520 190 600 150M600 150C640 120 690 100 760 90M600 150C560 120 500 105 440 100" fill="none" stroke="var(--bark)" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path d="M520 400C550 350 650 340 680 400z" fill="var(--bark)" opacity=".18"/>
+  </svg>
+  <div class="wrap">
+    <h1>The Road<br>Not Taken</h1>
+    <p>In a yellow wood, a traveler stands where one path splits into two. Robert Frost’s poem asks what it means to choose, and what we tell ourselves about the choice afterward. This small tarot invites you to draw a card, stand at your own fork, and listen.</p>
+    <a class="btn" href="#tarot">Begin your reading</a>
+  </div>
+</section>
+
+<section id="tarot">
+  <div class="wrap">
+    <h2>The Path Tarot</h2>
+    <p class="lead">Take a breath and hold a decision in mind, large or small. Then draw one card. There are no wrong paths here, only questions worth asking.</p>
+    <div class="stage">
+      <button class="card" id="card" aria-label="Tarot card. Press to draw.">
+        <div class="face back">
+          <svg viewBox="0 0 200 330" width="100%" height="100%" aria-hidden="true">
+            <rect x="12" y="12" width="176" height="306" rx="8" fill="none" stroke="#b08d3c" stroke-width="1.5"/>
+            <rect x="22" y="22" width="156" height="286" rx="4" fill="none" stroke="#b08d3c" stroke-width=".6" stroke-dasharray="3 4"/>
+            <g stroke="#d3ae55" stroke-width="2.4" fill="none" stroke-linecap="round">
+              <path d="M100 290C96 250 110 230 100 200"/><path d="M100 200C80 170 62 150 48 118"/><path d="M100 200C120 170 140 150 154 118"/>
+            </g>
+            <g fill="#d3ae55"><circle cx="100" cy="64" r="7"/><path d="M100 30v8M100 90v8M70 64h8M122 64h8M79 43l5 5M121 85l-5-5M121 43l-5 5M79 85l5-5" stroke="#d3ae55" stroke-width="1.6"/></g>
+            <g fill="#8a9a6b" opacity=".6"><path d="M30 300l14-34 14 34zM142 300l14-34 14 34z"/></g>
+          </svg>
+        </div>
+        <div class="face front" id="front" aria-hidden="true"></div>
+      </button>
+    </div>
+    <div class="reading hide" id="reading" aria-live="polite"></div>
+    <p class="hint" id="hint">The cards are waiting.</p>
+    <button class="btn" id="draw">Draw a Card</button>
+  </div>
+</section>
+
+<section id="poem">
+  <div class="wrap cols">
+    <div>
+      <h2>About the Poem</h2>
+      <p>Robert Frost first published “The Road Not Taken” in The Atlantic Monthly in August 1915. It later appeared in his collection Mountain Interval (1916). A traveler pauses in an autumn wood, looks down two paths, and picks one, knowing he will probably never come back to try the other.</p>
+      <p>The two roads are nearly identical. The speaker admits they were worn about the same, and yet he imagines telling the story one day with a sigh, as though the choice had been grander than it was.</p>
+      <div class="themes">
+        <div><b>Choice and consequence</b>Every yes is also a quiet no to something else.</div>
+        <div><b>Memory as storyteller</b>We shape our past choices into stories, and the stories grow tidier with time.</div>
+        <div><b>Uncertainty</b>We choose before we know. The meaning of a decision arrives later, if at all.</div>
+      </div>
+    </div>
+    <svg class="fork" viewBox="0 0 300 380" role="img" aria-label="A road splitting in two beneath trees">
+      <circle cx="150" cy="110" r="46" fill="var(--gold)" opacity=".3"/>
+      <g fill="var(--fern)" opacity=".5"><path d="M20 380V200l30-80 30 80-18 0 30 60h-20l25 120z"/><path d="M220 380V210l35-90 35 90h-20l32 55h-20l20 115z"/></g>
+      <g fill="none" stroke="var(--bark)" stroke-width="7" stroke-linecap="round">
+        <path d="M150 380C140 320 170 290 150 240"/><path d="M150 240C120 210 100 190 92 140"/><path d="M150 240C180 210 204 190 214 150" stroke-dasharray="1 14"/>
+      </g>
+    </svg>
+  </div>
+  <div class='reader' id='reader' data-s='0'>
+    <svg class='rd-scene' viewBox='0 0 400 200' role='img' aria-label='Two paths diverging in a yellow autumn forest'>
+      <rect class='sky' width='400' height='200'/>
+      <circle class='sun' cx='200' cy='62' r='26' fill='#d3ae55' opacity='.55'/>
+      <g fill='#b08d3c' opacity='.6'><ellipse cx='40' cy='105' rx='34' ry='42'/><ellipse cx='95' cy='120' rx='26' ry='34'/><ellipse cx='360' cy='100' rx='34' ry='44'/><ellipse cx='305' cy='122' rx='24' ry='32'/></g>
+      <g stroke='#6b4f35' stroke-width='5' opacity='.6'><path d='M40 145v55M95 150v50M360 144v56M305 152v48'/></g>
+      <path d='M0 200V150q200-40 400 0v50z' fill='#7d8d63' opacity='.7'/>
+      <path class='pa' d='M200 200C196 168 168 150 120 118'/>
+      <path class='pb' d='M200 200C204 168 232 150 280 118'/>
+      <g class='leaves' fill='#d3ae55'><circle cx='150' cy='150' r='3'/><circle cx='248' cy='146' r='3'/><circle cx='120' cy='172' r='3'/><circle cx='282' cy='168' r='3'/><circle cx='200' cy='122' r='3'/></g>
+    </svg>
+    <div class='rd-body' id='rdBody'></div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2 class="sec-h">Study Guide</h2>
+    <p class="sec-sub">Everything behind the cards: the poet, the poem, and a closer look at how it works.</p>
+    <div class="tabs" role="tablist" aria-label="Study guide topics">
+      <button class="tab" role="tab" aria-selected="true">The Author</button>
+      <button class="tab" role="tab" aria-selected="false">The Poem</button>
+      <button class="tab" role="tab" aria-selected="false">Analysis</button>
+      <button class="tab" role="tab" aria-selected="false">Literary Devices</button>
+      <button class="tab" role="tab" aria-selected="false">Interpretation</button>
+      <button class="tab" role="tab" aria-selected="false">Summary</button>
+      <button class="tab" role="tab" aria-selected="false">Stanza by Stanza</button>
+      <button class="tab" role="tab" aria-selected="false">Themes</button>
+      <button class="tab" role="tab" aria-selected="false">Symbols</button>
+      <button class="tab" role="tab" aria-selected="false">Form &amp; Tone</button>
+      <button class="tab" role="tab" aria-selected="false">Common Misreading</button>
+    </div>
+
+    <div class="panel" role="tabpanel">
+      <p>Robert Lee Frost (1874–1963) was born in San Francisco and moved to New England as a boy after his father died. He studied briefly at Dartmouth and Harvard without taking a degree, and he farmed and taught in New Hampshire before moving his family to England in 1912. There his first two books found a publisher: <i>A Boy’s Will</i> (1913) and <i>North of Boston</i> (1914). He returned to the United States in 1915 as an established poet.</p>
+      <p>Frost won four Pulitzer Prizes for Poetry (1924, 1931, 1937 and 1943), served as Poetry Consultant to the Library of Congress, and in 1961 spoke at John F. Kennedy’s inauguration.</p>
+      <h3>Writing style</h3>
+      <div class="grid2">
+        <div><b>Traditional form, spoken voice</b><span>He kept rhyme and meter but shaped them to the rhythms of ordinary speech.</span></div>
+        <div><b>Rural New England</b><span>Farms, woods, stone walls and country roads give his poems their everyday surface.</span></div>
+        <div><b>Ambiguity and irony</b><span>Plain words carry double meanings, and his speakers are not always fully reliable.</span></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" hidden>
+      <h3>Publication and context</h3>
+      <p>“The Road Not Taken” first appeared in <i>The Atlantic Monthly</i> in August 1915 and was collected in Frost’s third book, <i>Mountain Interval</i> (1916). He wrote it in England, where long country walks with the poet Edward Thomas were a regular habit. According to biographers, Thomas often agonized over which route would have been better, and the poem began as gentle teasing of that regret. Thomas, however, read it as more serious than Frost intended. Frost later warned audiences that the poem is trickier than it looks.</p>
+      <p>It was written as Modernist experiments in verse were gaining ground. Frost took a different route, using traditional form with a modern, conversational voice. The poem has four stanzas of five lines each, rhymed ABAAB, in a loose, predominantly iambic tetrameter that varies to follow the speaking voice.</p>
+      <h3>What happens in the poem</h3>
+      <div class="grid2">
+        <div><b>Stanza 1</b><span>In an autumn wood, a traveler reaches a fork. He cannot take both roads, so he studies one as far as he can see.</span></div>
+        <div><b>Stanza 2</b><span>He takes the other, which seems slightly more inviting because it is grassy, then admits that travelers had worn both about equally.</span></div>
+        <div><b>Stanza 3</b><span>Both roads lie covered in fresh leaves that morning. He promises himself the first road another day but doubts he will return.</span></div>
+        <div><b>Stanza 4</b><span>He imagines telling the story years later, with a sigh, as a choice that made all the difference.</span></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" hidden>
+      <div class="grid2">
+        <div><b>Themes</b><span>The cost of choosing, the uncertainty of decisions made without full information, and how people turn their past into a story.</span></div>
+        <div><b>Symbolism</b><span>The road stands for a life choice, the fork for a decision point, the “yellow wood” for autumn and the passing of time, and the undergrowth for the unknowable future.</span></div>
+        <div><b>Imagery</b><span>Visual and tactile details such as yellow leaves, grass and undergrowth make an abstract choice feel physical.</span></div>
+        <div><b>Tone</b><span>Reflective and hesitant at first, then gently ironic and wistful as the speaker looks ahead to his own retelling.</span></div>
+      </div>
+      <h3>The two roads</h3>
+      <p>The roads look almost identical, so nothing in the poem proves one is better. That is the point. Real choices rarely come labeled, and we usually decide before we can know where a road leads. The poem’s central message is less “be bold” than this: we choose under uncertainty, and afterward we give the choice a meaning.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" hidden>
+      <div class="grid2">
+        <div><b>Extended metaphor</b><em>the roads themselves</em><span>The whole journey stands for the act of choosing a life direction.</span></div>
+        <div><b>Symbolism</b><em>“yellow wood”</em><span>Autumn suggests a season of change, a life already well along.</span></div>
+        <div><b>Imagery</b><em>“grassy and wanted wear”</em><span>Appeals to sight and touch, and makes the road seem untouched and inviting.</span></div>
+        <div><b>Repetition</b><em>“way leads on to way”</em><span>The repeated word shows how one decision leads into the next, which is why he doubts he can return.</span></div>
+        <div><b>Irony and contradiction</b><em>“really about the same”</em><span>The speaker admits the roads were alike, yet will later claim one was less traveled.</span></div>
+        <div><b>Repetition with change</b><em>“Two roads diverged in a wood”</em><span>The opening line returns in the last stanza, but “yellow” has dropped out, as though memory is already fading.</span></div>
+        <div><b>Dash and pause</b><em>“and I—”</em><span>The break before the final claim creates hesitation and drama.</span></div>
+        <div><b>Verb tense</b><em>“I shall be telling”</em><span>The future tense shows that the story has not yet been told, and that it may be revised.</span></div>
+        <div><b>Personification</b><em>“grassy and wanted wear”</em><span>Here “wanted” carries the sense of “lacked,” so the road appears to need more wear. The wording may also suggest personification, though the primary meaning is that it looked less worn.</span></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" hidden>
+      <h3>The common reading</h3>
+      <p>A popular reading treats the poem as a celebration of independence and choosing an unconventional path. The poem is sometimes misremembered as “The Road Less Traveled,” but that is not its title.</p>
+      <h3>A closer reading</h3>
+      <p>The text pushes back. The speaker says the two roads were worn about the same, and that both lay equally covered in leaves. If so, the difference he later claims did not exist at the time of choosing. The sigh in the final stanza is ambiguous. It could signal pride, regret, relief, wistfulness, or a mixture, and the poem does not say which.</p>
+      <h3>Decision-making and hindsight</h3>
+      <p>Read this way, the poem is about how people look back. At the fork we cannot know the consequences, but afterward we explain our lives as if the outcome had been clear. What “made all the difference” may be the story we tell about the choice more than the road itself. Critics still debate how ironic the ending is, and that openness is part of why the poem endures.</p>
+    </div>
+
+    <div class='panel' role='tabpanel' hidden>
+      <p>A speaker walks through a forest in autumn and arrives at a point where the path divides. The story is simple, but it is told as a moment of reflection rather than action.</p>
+      <div class='grid2'>
+        <div><b>The encounter</b><span>He is sorry that he cannot explore both roads, so he stops for a long time. He studies one as far as he can see, until it curves out of view, and that is all the information he gets.</span></div>
+        <div><b>The decision</b><span>He picks the other road, which seems to have a slight claim because it is grassy and unworn. Yet he admits that other walkers had worn both paths about equally, and that both were covered in untouched leaves that morning.</span></div>
+        <div><b>The road left behind</b><span>He tells himself he will return to the first road someday, but he knows that one path leads to another and doubts he ever will. In the end he imagines telling the story far in the future, with a sigh, as a choice that changed everything.</span></div>
+      </div>
+    </div>
+
+    <div class='panel' role='tabpanel' hidden>
+      <div class='grid2'>
+        <div><b>Stanza 1</b><em>The fork and the long look</em><span><u>What happens:</u> the speaker reaches the split and cannot take both ways. <u>His mind:</u> wistful and careful. Beginning with regret frames choosing as a loss before the choice is even made. <u>Contribution:</u> it states the central problem, a single life and many possible paths, and the bend shows how little we can see ahead.</span></div>
+        <div><b>Stanza 2</b><em>The choice and its justification</em><span><u>What happens:</u> he takes the second road and gives reasons. <u>His mind:</u> he is looking for grounds to feel confident, then corrects himself by admitting the paths were nearly alike. <u>Contribution:</u> it sets the reason he gives against the evidence he has, the poem’s main tension.</span></div>
+        <div><b>Stanza 3</b><em>The morning and the promise</em><span><u>What happens:</u> both roads are fresh with unspoiled leaves, and he promises himself the first for another day. <u>His mind:</u> hopeful, then realistic once he recalls how paths branch. <u>Contribution:</u> it makes the choice permanent. The real cost is giving up the other road for good.</span></div>
+        <div><b>Stanza 4</b><em>The story he will tell</em><span><u>What happens:</u> the poem jumps to the future, where he imagines retelling the choice with a sigh. <u>His mind:</u> anticipating how he will interpret his own past, with pride, regret, or both. <u>Contribution:</u> it turns a poem about a path into a poem about memory and self-narration, and it contradicts what stanza 2 admitted.</span></div>
+      </div>
+    </div>
+
+    <div class='panel' role='tabpanel' hidden>
+      <div class='grid2'>
+        <div><b>Choices and decision-making</b><span>The poem stages a decision with almost no information. The speaker studies one road as far as he can, picks the other, and finds his reasons only afterward. It suggests that real decisions are made on thin evidence and explained later.</span></div>
+        <div><b>Uncertainty and consequences</b><span>The bend in the road and the idea that “way leads on to way” both point to outcomes no one can see. Consequences unfold out of sight, which is why the speaker cannot know what he gave up.</span></div>
+        <div><b>Regret and missed opportunities</b><span>The poem opens with “sorry,” saves the first road for “another day,” and ends with a sigh. The unchosen road keeps pulling at him, so the poem is less about the luck of choosing and more about what every choice costs.</span></div>
+        <div><b>Individuality and nonconformity</b><span>The final claim, that he took the less traveled road, is a claim to be different. The text, however, shows no real difference between the roads. The poem asks whether individuality is something we find or something we declare afterward.</span></div>
+        <div><b>Memory and interpreting the past</b><span>By speaking in the future tense, the speaker reveals that he will edit his story. The repeated opening line loses the word “yellow,” a small sign that memory simplifies the scene it records.</span></div>
+      </div>
+    </div>
+
+    <div class='panel' role='tabpanel' hidden>
+      <div class='grid2'>
+        <div><b>The two diverging roads</b><span>They stand for the life choices that split our futures: a career, a place to live, a relationship. That the roads look nearly identical reflects how real decisions rarely come with clear labels.</span></div>
+        <div><b>The yellow wood</b><span>The autumn setting suggests maturity and the passing of time. The wood is the complicated landscape of a life, beautiful but already changing.</span></div>
+        <div><b>The fallen leaves</b><span>Leaves that no step has darkened show that neither road has been marked by others, so the decision belongs entirely to the speaker. Leaves also signal that time is moving and that old traces are covered over.</span></div>
+        <div><b>The bend in the road</b><span>It marks the edge of what the speaker can know. Like any big decision, the road shows him only a short stretch before the future disappears from sight.</span></div>
+        <div><b>The journey itself</b><span>Walking stands for living, always forward and never repeated. The poem also describes a second journey, the mental one of looking back and giving the first a meaning.</span></div>
+      </div>
+    </div>
+
+    <div class='panel' role='tabpanel' hidden>
+      <h3>Poetic structure</h3>
+      <div class='grid2'>
+        <div><b>Stanzas and lines</b><span>Four stanzas of five lines each, twenty lines in all.</span></div>
+        <div><b>Rhyme scheme</b><span>Every stanza rhymes ABAAB, with a fresh set of rhymes each time.</span></div>
+        <div><b>Meter and rhythm</b><span>Mostly iambic tetrameter, four beats a line, with enough variation to sound like natural speech.</span></div>
+      </div>
+      <p>The tidy rhyme and compact length give the poem a calm, controlled surface, which contrasts with the speaker’s uncertainty. The four stanzas also trace a movement in time: the fork, the choice, the morning after, and then the imagined future. The speech-like meter makes the speaker sound like someone thinking aloud, and the poem’s brevity mirrors a single moment of decision that echoes for a lifetime.</p>
+      <h3>Tone and mood</h3>
+      <div class='vs'>
+        <div><b>Tone (the speaker)</b><span>Reflective and hesitant, then wistful, with a quiet irony toward himself. Uncertainty shows in how he weighs and revises, regret in the opening and the sigh, and irony in the gap between what he saw and what he will say.</span></div>
+        <div><b>Mood (the reader)</b><span>Quiet, contemplative and bittersweet. Readers often sense a gentle unease once they notice the contradiction, so the feeling the poem creates can differ from the speaker’s own confidence.</span></div>
+      </div>
+    </div>
+
+    <div class='panel' role='tabpanel' hidden>
+      <p>The poem is often quoted at graduations and farewells as advice to take the road others avoid. That reading depends almost entirely on the last two lines, and it overlooks what the speaker says earlier.</p>
+      <div class='vs'>
+        <div><b>The popular reading</b><span>The speaker bravely chooses the unusual path, and this individual courage explains his success.</span></div>
+        <div><b>What the text shows</b><span>In stanza 2 he admits the roads were worn about the same, and in stanza 3 both lie under equally untouched leaves. “Less traveled” appears only in his imagined retelling.</span></div>
+      </div>
+      <p>Because the speaker describes the roads as nearly alike, the poem complicates the familiar idea that he confidently chose a uniquely less-traveled path. The future-tense ending imagines how he may describe the decision years later. That retelling may sound proud, regretful, ironic, or mixed; the poem does not settle the question. The title also directs attention toward the road left behind and the possibilities that choosing necessarily closes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap">
+    <h2 class="sec-h">Lines to Remember</h2>
+    <p class="sec-sub">Five short phrases from the poem and why each one matters.</p>
+    <div class="lines">
+      <div class="line"><q>“sorry I could not travel both”<small>Stanza 1</small></q><p>Every choice has a cost. Choosing one road means giving up the other, and the speaker feels that loss before he has even begun.</p></div>
+      <div class="line"><q>“really about the same”<small>Stanza 2</small></q><p>This phrase quietly undercuts the poem’s famous ending. Neither road was clearly special when he chose.</p></div>
+      <div class="line"><q>“way leads on to way”<small>Stanza 3</small></q><p>Choices branch into more choices, which makes going back almost impossible.</p></div>
+      <div class="line"><q>“I took the one less traveled by”<small>Stanza 4</small></q><p>This is the line people remember, but it is what the speaker says he will claim, not what the poem has shown.</p></div>
+      <div class="line"><q>“made all the difference”<small>Stanza 4</small></q><p>Is the difference proud or bitter? The ending leaves it open on purpose.</p></div>
+    </div>
+
+    <div class="dyk">
+      <h3>Did You Know?</h3>
+      <div class="fact" id="fact">The poem’s title is “The Road Not Taken,” not “The Road Less Traveled,” and the difference changes the focus from the chosen road to the one left behind.</div>
+      <small id="factn">1 of 6</small>
+      <button class="btn" id="nextfact">Next fact</button>
+    </div>
+
+    <h3 class="sub-h">Beyond the Surface</h3>
+    <p class="sec-sub">Details that are easy to miss on a first reading.</p>
+    <details><summary>Does the speaker actually choose the less traveled road?</summary><p>He says he did, but earlier he admits the paths were worn about the same. The poem sets his later claim against his own earlier observation.</p></details>
+    <details><summary>Why is the story told in the future tense?</summary><p>The speaker says he will be telling this story someday. That suggests the version people remember is a prediction of how he will present his life, not a record of what happened.</p></details>
+    <details><summary>What is the “first road” he saves for another day?</summary><p>It stands for every possibility we promise ourselves we will come back to. The speaker already suspects that he never will.</p></details>
+    <details><summary>Why does the poem begin in autumn?</summary><p>Autumn marks a turning season of change and endings. The yellow leaves place the choice at a moment when time is already moving on.</p></details>
+  </div>
+</section>
+
+<section id='quiz'>
+  <div class='wrap'>
+    <h2 class='sec-h'>Test Your Understanding</h2>
+    <p class='sec-sub' style='margin-left:auto;margin-right:auto'>Fourteen questions on meaning, symbolism, devices, form and tone. Every answer comes with an explanation.</p>
+    <div id='quizBox'></div>
+  </div>
+</section>
+
+<section id="reflect">
+  <div class="wrap">
+    <h2>Reflection Corner</h2>
+    <div class="rq" id="rq"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="btn ghost" id="nextq">Another question</button>
+    <div class="release" id="release">
+      <div id="writeBox">
+        <h3>Let your thoughts drift</h3>
+        <p class="sub">Write whatever this question stirs up. Nothing is saved or sent. It is yours to say, then release.</p>
+        <label for="thought" class="hidden">Your thoughts</label>
+        <textarea id="thought" maxlength="600" placeholder="What’s on your mind?"></textarea>
+        <div class="row"><button class="btn" id="send">Release to the wind</button></div>
+      </div>
+      <div class="heard hidden" id="heard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <p class="credit-label">A reading and reflection on Robert Frost’s poem</p>
+    <h2>Presented by</h2>
+    <p class="presenter">Chariesse M. Lobarbio</p>
+    <div class="source-list">
+      <h3>Sources &amp; Further Reading</h3>
+      <p>1. SparkNotes. <a href="https://www.sparknotes.com/poetry/the-road-not-taken/" target="_blank" rel="noopener">“The Road Not Taken” Study Guide</a>. Used as a supplementary reference.</p>
+      <p>2. LitCharts. <a href="https://www.litcharts.com/poetry/robert-frost/the-road-not-taken" target="_blank" rel="noopener">“The Road Not Taken” Summary &amp; Analysis</a>. Used as a supplementary reference for the poem’s themes, interpretation, and literary analysis.</p>
+    </div>
+  </div>
+</section>
+<footer><span aria-label="Copyright">©</span> 2026 Chariesse M. Lobarbio</footer>
+
+<script>
+(function(){
+const A='<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice"><rect width="200" height="240" fill="#d9cfae"/>';
+const sky=(c)=>`<rect width="200" height="110" fill="${c}" opacity=".55"/>`;
+const trees='<g fill="#8a9a6b" opacity=".7"><path d="M0 240V140l22-50 22 50h-12l20 40h-12l16 60zM156 240V130l22-55 22 55h-12l20 40h-12l12 70z"/></g>';
+const rd=(d,w=8,c='#6b4f35',x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const cards=[
+{n:'I',name:'The Fork',art:sky('#e9d9a8')+trees+rd('M100 240C95 200 105 180 100 150')+rd('M100 150C80 130 66 120 60 90')+rd('M100 150C120 130 134 120 140 90'),
+ m:'You are standing where one road becomes two. This card marks a true decision point, and it asks you to notice that you are already choosing simply by pausing here.',
+ q:'If neither path were “right,” which would you walk toward anyway?',
+ p:'Frost’s traveler could not take both roads, and neither can you. The poem begins exactly here, at the split.'},
+{n:'II',name:'The Wanderer',art:sky('#efe3bd')+trees+rd('M100 240C110 200 90 190 100 160',7)+'<circle cx="100" cy="112" r="10" fill="#2b2a1f"/><path d="M100 124l-12 36h24zM118 120v46" stroke="#2b2a1f" stroke-width="4" fill="#2b2a1f"/>',
+ m:'You are in motion, between a place you left and one you have not named yet. The Wanderer honors the searching itself, even when the destination is vague.',
+ q:'What are you walking toward, and what are you simply walking away from?',
+ p:'The speaker of the poem travels alone and without a map. Uncertainty is part of the journey, not a flaw in it.'},
+{n:'III',name:'The Lantern',art:'<rect width="200" height="240" fill="#2f3a26"/><circle cx="100" cy="110" r="70" fill="#d3ae55" opacity=".25"/><circle cx="100" cy="110" r="38" fill="#d3ae55" opacity=".35"/><rect x="82" y="88" width="36" height="52" rx="6" fill="#e9d9a8" stroke="#b08d3c" stroke-width="3"/><path d="M90 88q10-24 20 0M100 140v50" stroke="#b08d3c" stroke-width="4" fill="none"/>'+rd('M100 240C70 210 130 200 100 190',6,'#b08d3c'),
+ m:'Clarity is available, though only for the next few steps. The Lantern shows that you do not need to see the whole road to take a wise step.',
+ q:'What is the one thing you can see clearly right now?',
+ p:'Frost’s traveler looks as far down each road as he can, until it bends. That is all anyone ever gets to see.'},
+{n:'IV',name:'The Closed Gate',art:sky('#e0d4b0')+trees+'<g stroke="#6b4f35" stroke-width="6" fill="none"><path d="M50 200V110M150 200V110M50 130h100M50 170h100M70 130l60 40M130 130l-60 40"/></g>'+rd('M100 240v-40',8),
+ m:'A door has closed, or you have not yet found the key. This card is not a verdict. It asks whether you are pushing against a gate or being redirected.',
+ q:'Is this a no, a not yet, or a different way around?',
+ p:'Some roads can never be taken twice. The poem is honest that choosing one way closes another.'},
+{n:'V',name:'The Bridge',art:sky('#e9e1c0')+'<path d="M0 190h200v50H0z" fill="#7d8d63" opacity=".6"/><path d="M0 200q100-110 200 0" fill="none" stroke="#6b4f35" stroke-width="8"/><path d="M0 205h200" stroke="#6b4f35" stroke-width="3"/><path d="M20 240c50-20 110-20 160 0" fill="none" stroke="#5f7048" stroke-width="3" opacity=".6"/>',
+ m:'A transition is asking for your trust. The Bridge says the change you fear is a crossing, not an ending, and that there is something solid beneath you.',
+ q:'What would you need to believe to take the first step across?',
+ p:'The traveler chose a road and kept going. Crossing is a matter of movement more than certainty.'},
+{n:'VI',name:'The Fallen Leaf',art:sky('#efe3bd')+'<path d="M100 60C150 90 150 160 100 190C50 160 50 90 100 60z" fill="#b08d3c" opacity=".85"/><path d="M100 60V200M100 100l25 20M100 130l-25 20M100 120l-25-18" stroke="#6b4f35" stroke-width="3" fill="none"/>'+rd('M20 224C70 214 130 232 180 220',4,'#8a9a6b'),
+ m:'Something is ready to be let go. The Leaf is the gentlest card in the deck: an invitation to release what has finished its season without calling it failure.',
+ q:'What have you been holding that is already ready to fall?',
+ p:'The wood in the poem is yellow with autumn. Letting go is as natural as the season in which the choice is made.'},
+{n:'VII',name:'The Dawn Crossing',art:'<rect width="200" height="240" fill="#e9d9a8"/><circle cx="100" cy="150" r="48" fill="#d3ae55" opacity=".8"/><path d="M0 150h200v90H0z" fill="#8a9a6b"/><g stroke="#d3ae55" stroke-width="3"><path d="M100 70v-22M50 90l-14-14M150 90l14-14M30 130h-20M170 130h20"/></g>'+rd('M100 240C80 210 120 190 100 150',9,'#6b4f35'),
+ m:'A new beginning is rising. The Dawn Crossing favors early, honest steps taken in the morning light, before doubt has had time to talk you out of them.',
+ q:'What would you begin today if you were not afraid of beginning badly?',
+ p:'The poem’s morning is fresh, with leaves not yet trodden black. Every choice begins in a world untouched by our footsteps.'},
+{n:'VIII',name:'The Moon Path',art:'<rect width="200" height="240" fill="#2f3a26"/><circle cx="130" cy="70" r="30" fill="#efe3bd"/><circle cx="144" cy="62" r="26" fill="#2f3a26"/><g fill="#d3ae55"><circle cx="40" cy="50" r="2"/><circle cx="70" cy="90" r="1.5"/><circle cx="170" cy="130" r="2"/></g><path d="M0 240V170l30-40 30 40-15 0 25 40z" fill="#4a5a3a"/>'+rd('M100 240C60 210 140 190 90 160S120 130 110 110',6,'#e9d9a8'),
+ m:'You are moving through uncertainty, and intuition is your only light. The Moon Path suggests trusting what you feel while accepting you may not be able to explain it yet.',
+ q:'What does your gut say, and what are you afraid it means?',
+ p:'We choose before we know where a road leads. The poem makes peace with not knowing.'},
+{n:'IX',name:'The Untaken Road',art:sky('#e0d4b0')+trees+rd('M100 240C95 200 105 180 100 150',8)+rd('M100 150C80 130 66 120 60 90',8,'#6b4f35','opacity=".9"')+rd('M100 150C120 130 134 120 140 90',6,'#6b4f35','stroke-dasharray="1 12" opacity=".8"'),
+ m:'This card honors the path you did not choose. It does not ask you to regret it. It asks you to see how it shaped you by staying unwalked.',
+ q:'Which road you left behind still visits you, and what does it want you to know?',
+ p:'This is the poem’s heart. Frost’s speaker saved the other road for another day, yet doubted he would ever return.'},
+{n:'X',name:'The Old Oak',art:sky('#eadfba')+'<path d="M90 240c4-50 2-80-6-110M110 240c-4-50-2-80 6-110" stroke="#6b4f35" stroke-width="10" fill="none"/><circle cx="100" cy="90" r="58" fill="#5f7048"/><circle cx="64" cy="112" r="30" fill="#6f8454"/><circle cx="138" cy="108" r="32" fill="#6f8454"/><path d="M70 224h60" stroke="#6b4f35" stroke-width="6" stroke-linecap="round"/>',
+ m:'You have deep roots. The Old Oak says your values, history, and the people who steady you are worth consulting before any big move.',
+ q:'Which choice would still feel like yours ten years from now?',
+ p:'The traveler’s road makes sense only against everything he has already walked. The past is soil for the choice.'},
+{n:'XI',name:'The Compass',art:'<rect width="200" height="240" fill="#d9cfae"/><circle cx="100" cy="120" r="70" fill="#efe3bd" stroke="#6b4f35" stroke-width="5"/><circle cx="100" cy="120" r="56" fill="none" stroke="#b08d3c" stroke-width="1.5" stroke-dasharray="3 5"/><path d="M100 60l12 60-12 60-12-60z" fill="#5f7048"/><path d="M100 60l12 60h-24z" fill="#b08d3c"/><circle cx="100" cy="120" r="5" fill="#2b2a1f"/>',
+ m:'Your inner direction is stronger than you think. The Compass doesn’t tell you which road is easier. It tells you which one points toward what you value.',
+ q:'What are you actually trying to be true to?',
+ p:'The roads in the poem are nearly the same. What differs is the one who chooses, and what they are looking for.'},
+{n:'XII',name:'The Sigh',art:'<rect width="200" height="240" fill="#e9dcb4"/><path d="M0 170q100-60 200 0v70H0z" fill="#8a9a6b" opacity=".7"/><path d="M0 200q100-50 200 0v40H0z" fill="#5f7048" opacity=".8"/>'+rd('M40 90q30-20 60 0t60 0',4,'#6b4f35','opacity=".7"')+rd('M50 120q25-15 50 0t50 0',3,'#6b4f35','opacity=".5"')+rd('M60 148q20-10 40 0t40 0',2.5,'#6b4f35','opacity=".35"'),
+ m:'You are already telling yourself the story of this choice. The Sigh asks you to be a gentle narrator and to remember that stories made later are never the whole truth.',
+ q:'How will you tell this story one day, and is that version kind and honest?',
+ p:'The poem closes with the speaker imagining a sigh, far in the future, and leaves us unsure whether it is pride, regret, or both.'}
+];
+const $=id=>document.getElementById(id);
+const card=$('card'),front=$('front'),reading=$('reading'),hint=$('hint'),btn=$('draw');
+let deck=[],last=-1,busy=false;
+const M=['Somewhere inside, you already sense that this moment is bigger than the choice in front of you. Two roads are really asking who you are willing to become. The hardest part isn’t choosing. It’s accepting that choosing one means grieving the other.',
+'You have left something behind, and you haven’t arrived anywhere yet. That in-between place feels like being lost, but it may be the most honest place you have ever stood. Not knowing where you’re going is not the same as having no direction.',
+'You keep waiting for the whole road to light up before you move. It never will. Light has only ever come a few steps at a time, and everyone you admire walked by it long before they felt ready.',
+'Something you wanted did not open, and part of you is still standing at that gate, knocking. It hurts because it mattered. Ask yourself, gently, whether you are mourning the door itself or the person you imagined walking through it.',
+'What frightens you isn’t the far side. It’s the moment your feet leave the ground you know. You have crossed things before that once felt impossible, and you were carried further than you expected.',
+'There is something you are holding on to out of habit, loyalty, or fear of who you’d be without it. It has already given what it came to give. Letting go isn’t failure. It’s what the trees do every autumn, trusting there will be another spring.',
+'A quiet part of you has already begun. You can tell by how often you return to the same idea, the same wish. Doubt will come, as it always does at first light, but it doesn’t get to decide whether the day is worth starting.',
+'You can’t explain why, but something in you already leans one way. That feeling isn’t foolish. It is everything you have lived, speaking too quietly for words. The question is whether you’re brave enough to listen, even in the dark.',
+'You carry a road you didn’t take, and sometimes it walks beside you. It isn’t a mistake to punish yourself for. It is proof that your life once held more doors than it could keep open, and that you chose with the heart you had then.',
+'Before you decide, remember what has held you up: the people who stayed, the values you refused to trade, the years that made you. A choice that tears out your roots may look bold, but a choice that grows from them will carry you.',
+'You have been asking which road is right, when the truer question is which one is yours. Beneath the noise, you already know what you cannot betray. Let that, and not fear or anyone else’s opinion, point the way.',
+'Someday you will tell the story of this moment and decide what it meant. Choose now to be kind to the person standing here, unsure and doing their best. Whatever happens, they deserve to be remembered with tenderness, not judgment.'];
+const T=['Decision','Searching','Clarity','Closed doors','Transition','Letting go','Beginnings','Intuition','Roads not taken','Roots and values','Inner direction','Hindsight'];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function pick(){
+  if(!deck.length){deck=cards.map((_,i)=>i).sort(()=>Math.random()-.5);if(deck[deck.length-1]===last)deck.reverse();}
+  last=deck.pop();return cards[last];
+}
+function show(c){
+  front.innerHTML=`<div class="num">${c.n}</div>${A}${c.art}</svg><div class="nm">${c.name}</div>`;
+  reading.innerHTML=`<h3>${c.name}</h3><p>${M[last]}</p><p class="q">${c.q}</p>`;
+  front.setAttribute('aria-hidden','false');
+  card.classList.add('flipped');reading.classList.remove('hide','fade');
+  reading.style.minHeight=Math.max(parseInt(reading.style.minHeight)||0,reading.scrollHeight)+'px';
+  hint.style.display='none';btn.textContent='Draw Another Card';
+  card.setAttribute('aria-label','Drawn card: '+c.name+'. Press to draw another.');
+}
+function draw(){
+  if(busy)return;busy=true;
+  const wasFlipped=card.classList.contains('flipped');
+  reading.classList.add(wasFlipped?'fade':'hide');card.classList.remove('flipped');
+  const d=reduce?0:(wasFlipped?750:0);
+  setTimeout(()=>{
+    if(!reduce){card.classList.add('shuffle');}
+    setTimeout(()=>{card.classList.remove('shuffle');show(pick());setTimeout(()=>busy=false,reduce?0:700);},reduce?0:620);
+  },d);
+}
+btn.addEventListener('click',draw);card.addEventListener('click',draw);
+
+const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{tabs.forEach((x,j)=>{x.setAttribute('aria-selected',j===i);panels[j].hidden=j!==i;});}));
+const F=['The poem’s title is “The Road Not Taken,” not “The Road Less Traveled,” and the difference changes the focus from the chosen road to the one left behind.','Frost wrote the poem in England around 1914, inspired by walks with his friend, the poet Edward Thomas, who often regretted whichever route they had not taken.','Thomas enlisted in the army in 1915 and was killed at the Battle of Arras in 1917. Some readers link his story to the poem’s theme of consequential choices.','The poem first appeared in The Atlantic Monthly in August 1915 and was collected the next year in Mountain Interval.','Frost won four Pulitzer Prizes for Poetry, and at age 86 recited at John F. Kennedy’s 1961 inauguration.','The opening line returns in the last stanza with one word missing: “yellow” is gone. This change may suggest that a retold memory simplifies the original scene, though it is an interpretation rather than a stated fact.'];
+let fi=0;const fe=$('fact'),fn=$('factn');
+$('nextfact').addEventListener('click',()=>{fi=(fi+1)%F.length;const o=$('fact'),n=o.cloneNode();n.textContent=F[fi];o.replaceWith(n);fn.textContent=(fi+1)+' of '+F.length;}); 
+const PM=[
+[
+{t:'Two roads diverged in a yellow wood,',g:'Extended metaphor · Symbolism',n:'The two roads can be read as different life directions. The yellow wood establishes an autumn setting; its association with change is a possible interpretation, not a fixed meaning.'},
+{t:'And sorry I could not travel both',g:'Theme: choice and loss',n:'The speaker regrets that he cannot experience both possibilities. Choosing one path necessarily means leaving another behind.'},
+{t:'And be one traveler, long I stood',g:'Characterization · Enjambment',n:'The long pause shows hesitation. The speaker is one person facing a choice that cannot be divided between two paths.'},
+{t:'And looked down one as far as I could',g:'Visual imagery',n:'He tries to gather information before deciding, but his view is limited.'},
+{t:'To where it bent in the undergrowth;',g:'Symbolism · Imagery',n:'The bend hides what lies ahead. It can suggest the limits of foresight when making a decision.'}
+],
+[
+{t:'Then took the other, as just as fair,',g:'Decision',n:'He chooses the other road, describing it as just as attractive as the first.'},
+{t:'And having perhaps the better claim,',g:'Diction · Uncertainty',n:'The word “perhaps” makes his reasoning tentative rather than certain.'},
+{t:'Because it was grassy and wanted wear;',g:'Imagery · Diction',n:'“Wanted” means “lacked”: the road seemed to need more wear. The phrase makes it appear somewhat less used, though the speaker soon qualifies that impression.'},
+{t:'Though as for that the passing there',g:'Self-correction',n:'The speaker begins to reconsider the reason he has just offered.'},
+{t:'Had worn them really about the same,',g:'Irony · Contrast',n:'This admission complicates the later claim that he chose the less-traveled road. At the time, the paths were nearly alike in wear.'}
+],
+[
+{t:'And both that morning equally lay',g:'Visual imagery',n:'Both roads appear similar on that morning. The speaker does not identify one as clearly better.'},
+{t:'In leaves no step had trodden black.',g:'Imagery',n:'Neither path’s leaves had been darkened by footsteps that morning. This does not mean the roads had never been traveled.'},
+{t:'Oh, I kept the first for another day!',g:'Exclamation · Hope',n:'He tells himself he may return to the first road, but this hope is immediately qualified.'},
+{t:'Yet knowing how way leads on to way,',g:'Repetition · Metaphor',n:'The repeated “way” conveys how one route leads into another, making it difficult to return to an earlier point.'},
+{t:'I doubted if I should ever come back.',g:'Theme: irreversibility',n:'He recognizes that returning is unlikely. Choosing one possibility often means losing access to another.'}
+],
+[
+{t:'I shall be telling this with a sigh',g:'Future tense · Ambiguity',n:'The speaker imagines a future retelling. The sigh has no single stated meaning; it may carry regret, satisfaction, wistfulness, or mixed feelings.'},
+{t:'Somewhere ages and ages hence:',g:'Time · Hyperbole',n:'The repeated phrase emphasizes the long distance between the moment of choice and the imagined retelling.'},
+{t:'Two roads diverged in a wood, and I—',g:'Repetition · Dash',n:'The opening image returns, now without “yellow.” The dash creates a pause before the speaker describes his future version of events.'},
+{t:'I took the one less traveled by,',g:'Irony · Contradiction',n:'This future claim sits uneasily beside his earlier admission that the roads were worn about the same. The poem invites readers to notice the difference.'},
+{t:'And that has made all the difference.',g:'Ambiguity · Theme',n:'The speaker says the choice mattered, but does not explain whether the difference was good or bad. The ending remains open.'}
+]
+];
+const rdr=$('reader'),rb=$('rdBody');
+const AN=[[0,2,4],[1,2,4],[1,3,4],[0,2,3,4]],RN=['I','II','III','IV'];
+rb.innerHTML='<div class="rd-view"><h3>The Road Not Taken</h3><p class="by">by Robert Frost</p><p class="rd-line">Read the poem at your own pace. Select an underlined line to explore a note about its language and meaning.</p><button class="btn" id="rdBegin">Begin Reading</button></div>';
+const walk=document.createElement('div');walk.className='walk';walk.id='poemWalk';
+walk.innerHTML='<div class="wprog"><span id="wlab">The Yellow Wood</span>'+RN.map(()=>'<i class="seg"></i>').join('')+'</div><p class="rd-cap" style="text-align:center">The complete poem appears below in its original four stanzas. Select an underlined line to open its note.</p>'+PM.map((st,s)=>'<article class="stz" data-i="'+s+'" data-n="Stanza '+RN[s]+'">'+st.map((l,i)=>AN[s].includes(i)?'<button class="vl" data-s="'+s+'" data-i="'+i+'" aria-expanded="false">'+l.t+'</button><div class="vnote" hidden></div>':'<p class="vl">'+l.t+'</p>').join('')+'</article>').join('')+'<div class="finish"><p class="rq2">If you could return to a moment when two paths stood before you, would you make the same choice?</p><a class="btn" href="#guide">Open the Study Guide</a></div>';
+rdr.after(walk);
+$('rdBegin').onclick=()=>walk.scrollIntoView({behavior:reduce?'auto':'smooth'});
+walk.querySelectorAll('button.vl').forEach(b=>b.onclick=()=>{
+  const n=b.nextElementSibling,o=n.hidden;
+  if(o){const l=PM[+b.dataset.s][+b.dataset.i];n.innerHTML='<span class="tag">'+l.g+'</span>'+l.n;}
+  n.hidden=!o;b.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));
+});
+const segs=walk.querySelectorAll('.seg'),stz=walk.querySelectorAll('.stz');
+function curStz(i){
+  stz.forEach((e,j)=>e.classList.toggle('cur',j===i));
+  segs.forEach((e,j)=>{e.classList.toggle('on',j<i);e.classList.toggle('cur',j===i);});
+  $('wlab').textContent='Stanza '+(i+1)+' of 4';
+}
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)curStz(+e.target.dataset.i);}),{rootMargin:'-42% 0px -42% 0px'});
+  stz.forEach(e=>io.observe(e));
+}else{stz.forEach(e=>e.classList.add('cur'));}
+const QZ=[
+{q:'What situation opens the poem?',o:['A traveler lost in a snowstorm looks for shelter.','A traveler in an autumn wood must choose between two paths.','Two travelers disagree about which way to go.','A traveler returns to a road he walked as a child.'],a:1,e:'The poem begins at a fork in a yellow autumn wood, where one traveler regrets that he cannot take both paths.'},
+{q:'In the second stanza the speaker gives a reason for choosing one road. What happens to that reason?',o:['It is confirmed, because the road is clearly less used.','It is weakened, because he admits that passersby wore both roads nearly the same.','It is replaced by advice from a friend.','It is ignored, because he chooses at random.'],a:1,e:'He says the second road looked grassy and in need of wear, then admits that traffic had worn both about equally. His reasoning undercuts itself.'},
+{q:'The speaker looks down one road as far as the bend. What does the bend most suggest?',o:['That the road is dangerous.','The limit of what anyone can foresee about a choice.','That the speaker is lost.','That the two roads meet again.'],a:1,e:'A bend hides what lies beyond it, just as real decisions hide their outcomes. He can see only part of where either road leads.'},
+{q:'Which detail most directly challenges the later claim that he took the road “less traveled by”?',o:['The second road was grassy.','The leaves on both roads were equally fresh and untouched that morning.','He looked down the first road as far as he could.','He stood for a long time before choosing.'],a:1,e:'Stanza 3 says both roads lay under leaves no step had darkened. Nothing he observed supports a real difference between them.'},
+{q:'What does “way leads on to way” express?',o:['That the roads are well signposted.','That each choice opens further choices, so going back is unlikely.','That every road ends in the same place.','That the speaker plans to return soon.'],a:1,e:'Because one path leads on to another, he doubts he will ever return to try the first. It stresses how hard choices are to undo.'},
+{q:'When is the final stanza set?',o:['Later that same morning.','At the fork, during the long pause.','In an imagined future, when the speaker retells the story.','Long before the walk began.'],a:2,e:'The speaker uses the future tense (“I shall be telling”), so the last stanza is a prediction of how he will recount the choice. The story is told before it exists.'},
+{q:'What is the best description of the “sigh” in the last stanza?',o:['A clear sign of deep regret.','A clear sign of pride.','A deliberately ambiguous gesture that could mean regret, relief or self-satisfaction.','A sign that he is tired of walking.'],a:2,e:'Frost never says what the sigh means. That ambiguity keeps readers from settling on one simple reading of the ending.'},
+{q:'What is the rhyme scheme of each stanza?',o:['AABBA','ABABA','ABAAB','ABCBA'],a:2,e:'Each five-line stanza rhymes ABAAB. In the first, wood, stood and could share one rhyme, while both and undergrowth share the other.'},
+{q:'Which statement about irony best fits the poem?',o:['The speaker is cruel to other travelers.','The speaker predicts he will call his choice decisive although he has just described the roads as nearly identical.','Every line says the opposite of what it means.','The speaker does not know where the road is.'],a:1,e:'The irony lies in the gap between what the speaker has seen and what he expects to say. It is quiet and self-directed, not sarcastic.'},
+{q:'The opening line returns in the last stanza, but “yellow” is missing. What is a reasonable reading of that change?',o:['Frost made a printing error.','Memory simplifies, dropping details as a story is retold.','The season has changed to spring.','The speaker describes a different forest.'],a:1,e:'The repeated line is slightly altered, hinting that the retold version has lost part of the original scene. It supports the poem’s interest in how memory reshapes experience.'},
+{q:'How do the speaker’s tone and the reader’s mood differ?',o:['Tone is the setting, and mood is the speaker’s voice.','Tone is the speaker’s attitude (reflective, wistful, ironic), and mood is the feeling the poem creates in the reader.','They mean the same thing.','Tone refers to rhythm, and mood refers to rhyme.'],a:1,e:'Tone belongs to the speaker and mood to the reader’s experience. A wistful, self-doubting speaker produces a quiet, bittersweet mood.'},
+{q:'Why is the poem so often read as simple advice to be a nonconformist?',o:['Because it has no ending.','Because readers take the closing claim at face value and overlook the earlier admission that the roads were nearly the same.','Because Frost said it should be read that way.','Because its real title is “The Road Less Traveled.”'],a:1,e:'The last lines sound inspiring in isolation. Read with the whole poem, they are the speaker’s forecast of his own story, not a verified fact. (The title is “The Road Not Taken.”)'},
+{q:'In “grassy and wanted wear,” the word “wanted” is best understood as…',o:['“demanded,” meaning the road insisted on being chosen','“lacked,” meaning the road looked less worn','“hated,” meaning the road was unpleasant','“visited,” meaning many people had been there'],a:1,e:'“Wanted” carries its older sense of “lacked.” It also lends the road a faint, personified wish to be walked, part of its appeal to the speaker.'},
+{q:'Why does the title stress the road “not taken” rather than the road chosen?',o:['Because the speaker never chose a road.','Because it points to the paths we leave behind and the regret that can come with choosing.','Because the second road was blocked.','Because the poem describes a road that no longer exists.'],a:1,e:'The title centers on what is given up, placing the poem’s emotional weight on loss and what-ifs rather than on the triumph of choosing.'}
+];
+const qb=$('quizBox');let qn=0,qsc=0,qdone=false;
+function qRender(){
+  if(qn>=QZ.length){
+    const p=qsc/QZ.length;
+    const m=p>=.8?'Excellent. You read this poem the way its trickiest lines ask to be read.':p>=.5?'Well done. A quick look back through the Study Guide will sharpen the details.':'A good start. This poem rewards rereading, so revisit the Study Guide and try again.';
+    qb.innerHTML='<div class="qcard end"><div class="score">'+qsc+'<small> / '+QZ.length+'</small></div><p>'+m+'</p><button class="btn" id="qretry">Retake the quiz</button></div>';
+    $('qretry').onclick=()=>{qn=0;qsc=0;qRender();};return;
+  }
+  const q=QZ[qn];qdone=false;
+  const ord=[0,1,2,3].sort(()=>Math.random()-.5);
+  qb.innerHTML='<div class="qcard"><div class="qmeta">Question '+(qn+1)+' of '+QZ.length+'</div><div class="bar"><i style="width:'+(qn/QZ.length*100)+'%"></i></div><h3 class="qq">'+q.q+'</h3><div>'+ord.map(k=>'<button class="opt" data-k="'+k+'">'+q.o[k]+'</button>').join('')+'</div><div class="fb" id="fb" aria-live="polite"></div><button class="btn hidden" id="qnext">'+(qn===QZ.length-1?'See my score':'Next question')+'</button></div>';
+  qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(qdone)return;qdone=true;const k=+b.dataset.k;
+    qb.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('ok');});
+    if(k===q.a)qsc++;else b.classList.add('no');
+    $('fb').innerHTML='<b>'+(k===q.a?'Correct.':'Not quite.')+'</b> '+q.e;$('fb').classList.add('show');$('qnext').classList.remove('hidden');
+  });
+  $('qnext').onclick=()=>{qn++;qRender();};
+}
+qRender();
+const qs=['Which choice are you postponing, and what is it costing you?','Whose voice do you hear when you decide, and is it your own?','Think of a road you took without realizing it was a choice. Where did it lead?','What would you choose if no one ever needed to know?','Which path feels safer, and which feels truer?','What are you grateful you did not choose?','If you could walk one road twice, which would you pick?','What small step could you take this week toward the road you want?','How do you know when a choice was a good one?','Which of your past choices do you now tell as a story, and has the story changed over time?','Think of a time two options looked almost identical. What tipped the balance?','Is there a road you keep promising yourself you will return to?','Where are you waiting for a certainty that may never arrive?','Did a choice you once doubted end up mattering more than you expected?','Have you ever made a decision and then wondered what would have happened if you had chosen differently?','Do you believe every decision has a defining impact on the person you become?','How does time change the way we remember our past decisions?','When you explain an old choice to others, how much of your reasoning did you actually know back then?'];
+const rq=$('rq'),dots=$('dots');let qi=Math.floor(Math.random()*qs.length);
+dots.innerHTML=qs.map(()=>'<i></i>').join('');
+function setQ(){rq.textContent=qs[qi];[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===qi));}
+$('nextq').addEventListener('click',()=>{rq.classList.add('out');setTimeout(()=>{qi=(qi+1)%qs.length;setQ();rq.classList.remove('out');},reduce?0:350);});
+setQ();
+
+const R={
+ fear:{k:/afraid|scared|fear|anxious|anxiety|worr|nervous|terrified|panic/i,b:['Being afraid makes sense when something matters this much.','Fear often shows up right at the edge of something that counts.'],s:'You don’t have to feel brave to take a small step. Courage can be quiet and shaky and still count.'},
+ sad:{k:/regret|sad|miss|lost|grief|griev|hurt|cry|lonely|alone|empty|should have/i,b:['That sounds heavy, and I’m glad you let it out.','What you’re carrying is real, and it deserves to be taken seriously.'],s:'Looking back with tenderness is not a failure. The road behind you made the person who is reading this now.'},
+ tired:{k:/tired|exhaust|burn|overwhelm|stuck|stress|too much|can.?t decide|confus/i,b:['It sounds like you’ve been carrying a lot for a long while.','Wanting clarity when you’re worn out is completely human.'],s:'You don’t have to solve it tonight. Rest is also a way of choosing, and clearer paths tend to show up after it.'},
+ hope:{k:/hope|excited|dream|want to|wish|new start|begin|ready|change|grateful|thankful/i,b:['There’s something lovely in what you wrote.','That spark you’re describing is worth listening to.'],s:'You already know more about your direction than you think. Take one small step that points toward it.'}
+};
+const gen={b:['Thank you for putting that into words.'],s:''};
+const crisis=/suicid|kill myself|end my life|want to die|self.?harm|hurt myself/i;
+const thought=$('thought'),wb=$('writeBox'),hd=$('heard'),rel=$('release');
+function reply(t){
+  let m=gen;for(const k in R){if(R[k].k.test(t)){m=R[k];break;}}
+  const b=m.b[Math.floor(Math.random()*m.b.length)];
+  let care='';
+  if(crisis.test(t))care='<p class="care">If you’re in real pain or thinking about hurting yourself, please reach out to someone you trust or a local crisis line today. You deserve support and not just words on a page.</p>';
+  return '<p class="big"></p><p class="small"></p>'+care+'<button class="btn ghost" id="again">Write another thought</button>'+'<!--'+b+'||'+m.s+'-->';
+}
+$('send').addEventListener('click',()=>{
+  const t=thought.value.trim();
+  if(!t){thought.focus();thought.placeholder='Write a few words first. Anything is welcome.';return;}
+  const html=reply(t),mm=html.match(/<!--(.*)\|\|(.*)-->/);
+  const d=document.createElement('div');d.className='drift';d.textContent=t;rel.appendChild(d);
+  wb.classList.add('hidden');thought.value='';
+  hd.innerHTML=html;hd.querySelector('.big').textContent=mm[1];if(mm[2])hd.querySelector('.small').textContent=mm[2];else hd.querySelector('.small').remove();
+  setTimeout(()=>{hd.classList.remove('hidden');requestAnimationFrame(()=>hd.classList.add('show'));},reduce?0:1400);
+  setTimeout(()=>d.remove(),3100);
+  $('again').addEventListener('click',()=>{hd.classList.remove('show');hd.classList.add('hidden');wb.classList.remove('hidden');thought.placeholder='What’s on your mind?';thought.focus();});
+});
+})();
+</script>
+</body>
+</html>
